@@ -28,6 +28,10 @@ spec:
               port: http
             failureThreshold: 10
             periodSeconds: 1
+          livenessProbe:
+            httpGet:
+              path: /api/livez
+              port: http
           resources:
             requests:
               cpu: 100m

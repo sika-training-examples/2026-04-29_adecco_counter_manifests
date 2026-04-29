@@ -23,7 +23,7 @@ spec:
             - name: REDIS
               value: redis
             - name: EXTRA_TEXT
-              value: v2
+              value: v3
             - name: SLOW_START
               value: '10'
           readinessProbe:
@@ -33,6 +33,10 @@ spec:
             initialDelaySeconds: 5
             failureThreshold: 30
             periodSeconds: 1
+          livenessProbe:
+            httpGet:
+              path: /livez
+              port: http
           resources:
             requests:
               cpu: 40m
