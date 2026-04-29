@@ -22,6 +22,12 @@ spec:
           env:
             - name: API_ORIGIN
               value: http://backend
+          readinessProbe:
+            httpGet:
+              path: /api/livez
+              port: http
+            failureThreshold: 10
+            periodSeconds: 1
           resources:
             requests:
               cpu: 100m
