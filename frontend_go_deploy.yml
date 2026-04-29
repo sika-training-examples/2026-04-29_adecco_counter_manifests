@@ -40,8 +40,9 @@ spec:
               value: http://backend
             - name: FAIL_ON_ERROR
               value: '1'
-            - name: BACKGROUND_COLOR
-              value: lightblue
+          envFrom:
+            - configMapRef:
+                name: frontend
           readinessProbe:
             httpGet:
               path: /api/livez
