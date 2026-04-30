@@ -8,10 +8,10 @@ spec:
   ingressClassName: haproxy
   tls:
     - hosts:
-        - counter-js.aks.sikademo.com
-      secretName: counter-js.aks.sikademo.com-tls
+        - counter-from-manifests-js.aks.sikademo.com
+      secretName: counter-from-manifests-js.aks.sikademo.com-tls
   rules:
-    - host: counter-js.aks.sikademo.com
+    - host: counter-from-manifests-js.aks.sikademo.com
       http:
         paths:
           - path: /
